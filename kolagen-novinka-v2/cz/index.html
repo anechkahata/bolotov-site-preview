@@ -1080,6 +1080,7 @@ html.cart-lock { overflow: hidden; }
 /* ── 2026-12-07 round 2: promo pill, study rings, cream card, order block ── */
 .nv2__promo { display: flex; align-items: center; justify-content: center; gap: 0; width: fit-content; max-width: 100%; margin: 20px auto 6px; padding: 9px 20px; border-radius: 40px; background: #e7f2ec; box-shadow: inset 0 0 0 1px rgba(31,133,86,.28); color: #1a6b46; font-size: 14.5px; line-height: 1.3; text-align: center; }
 .nv2__promo b { font-weight: 800; }
+.nv2__promo span { margin-left: .4em; }
 .sty { padding: 60px 20px 56px; background: linear-gradient(180deg, #fbe9ef 0%, #fff6f1 100%); color: var(--ink); }
 .sty__in { max-width: 1060px; margin: 0 auto; text-align: center; }
 .sty__h { margin: 0 0 14px; font-size: 42px; line-height: 1.08; font-weight: 700; }
@@ -1088,9 +1089,9 @@ html.cart-lock { overflow: hidden; }
 .sty__sw { display: inline-flex; gap: 6px; padding: 5px; border-radius: 40px; background: #fff; box-shadow: 0 6px 18px rgba(160,80,95,.12), inset 0 0 0 1.5px #c9a04a; margin-bottom: 30px; }
 .sty__sw button { padding: 11px 26px; border: 0; border-radius: 40px; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; color: #7a5a62; transition: background .2s, color .2s; }
 .sty__sw button[aria-pressed="true"] { background: var(--nv-pink); color: #fff; box-shadow: 0 6px 14px rgba(215,44,107,.3); }
-.rings { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.rings { list-style: none; margin: 0 0 34px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
 .ring { padding: 22px 14px 18px; border-radius: 24px; background: #fff; box-shadow: 0 10px 26px rgba(160,80,95,.12), inset 0 0 0 1.5px rgba(201,160,74,.55); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.ring:nth-child(5) { grid-column: 1 / 2; }
+.rings .ring { flex: 0 0 calc(25% - 14px); box-sizing: border-box; }
 .rings .ring span { font-size: 15px; line-height: 1.3; font-weight: 600; max-width: 170px; }
 .rg { position: relative; width: 128px; height: 128px; }
 .rg svg { width: 100%; height: 100%; transform: rotate(-90deg); }
@@ -1102,19 +1103,20 @@ html.cart-lock { overflow: hidden; }
 .rg b small { font-size: 17px; font-weight: 700; }
 .sty__btn { display: inline-block; padding: 15px 38px; border-radius: 40px; background: #1f8556; color: #fff; font-weight: 800; text-transform: uppercase; text-decoration: none; font-size: 15px; box-shadow: 0 10px 22px rgba(31,133,86,.28); }
 .sty__fine { margin: 24px auto 0; max-width: 740px; font-size: 12.5px; line-height: 1.5; opacity: .7; }
-@media (max-width: 959px) { .rings { grid-template-columns: repeat(3, minmax(0,1fr)); } .ring:nth-child(5) { grid-column: auto; } }
-@media (max-width: 640px) { .sty { padding: 44px 14px 44px; } .sty__h { font-size: 30px; } .rings { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; } .rg { width: 104px; height: 104px; } .rg b { font-size: 31px; padding-top: 30px; } .rings .ring span { font-size: 14px; } .sty__sw button { padding: 10px 20px; } }
+@media (max-width: 959px) { .rings .ring { flex-basis: calc(33.333% - 12px); } }
+@media (max-width: 640px) { .sty { padding: 44px 14px 44px; } .sty__h { font-size: 30px; } .rings { gap: 12px; } .rings .ring { flex-basis: calc(50% - 6px); } .rg { width: 104px; height: 104px; } .rg b { font-size: 31px; padding-top: 30px; } .rings .ring span { font-size: 14px; } .sty__sw button { padding: 10px 20px; } }
 @media (prefers-reduced-motion: reduce) { .rg .pr { transition: none; } }
 @media (min-width: 960px) { .sx__card--gift { order: -1; } }
 .sx__link { display: inline-block; margin: 2px 0 6px; padding: 12px 22px; border-radius: 40px; background: #fffdf8; color: #14352a; font-weight: 700; font-size: 14.5px; text-decoration: none; text-align: center; box-shadow: inset 0 0 0 1.5px #c9a04a; }
-.sx__price { margin: 0 0 12px; font-size: 15px; }
+.sx__price { margin: 0 0 12px; font-size: 15px; text-align: center; }
 .sx__price b { font-size: 20px; }
 /* order block (one product) */
 .ob { max-width: 980px; margin: 56px auto 34px; padding: 0 20px; text-align: center; }
 .ob__eb { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 40px; background: #e7f2ec; color: #1a7349; font-weight: 800; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
 .ob__h { margin: 0 0 24px; font-size: 36px; font-weight: 700; line-height: 1.12; }
 .ob__card { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 8px 30px; align-items: center; padding: 30px 32px; border-radius: 28px; background: #fff; text-align: left; box-shadow: 0 0 0 3px var(--nv-pink), 0 18px 44px rgba(215,44,107,.16); }
-.ob__card img { width: 220px; height: 220px; object-fit: contain; grid-row: 1 / span 4; }
+.ob__card img { width: 220px; height: 220px; object-fit: contain; grid-row: 1 / span 6; grid-column: 1; }
+.ob__card > :not(img) { grid-column: 2; }
 .ob__big { font-size: 16px; font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--nv-pink-text, #b3205a); }
 .ob__big b { font-size: 52px; letter-spacing: -.02em; margin-right: 4px; }
 .ob__big small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; text-transform: none; opacity: .75; }
@@ -1134,7 +1136,7 @@ html.cart-lock { overflow: hidden; }
 .ob__add { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; width: 100%; padding: 17px 20px; border: 0; border-radius: 40px; background: var(--nv-pink); color: #fff; cursor: pointer; font: inherit; font-size: 18px; font-weight: 800; box-shadow: 0 10px 22px rgba(215,44,107,.28); }
 .ob__add:hover { background: #bd2259; }
 .ob__add svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 720px) { .ob { margin-top: 40px; padding: 0 14px; } .ob__h { font-size: 26px; } .ob__card { grid-template-columns: 1fr; padding: 22px 18px; text-align: center; } .ob__card img { width: 170px; height: 170px; grid-row: auto; margin: 0 auto; } .ob__pr { justify-content: center; } .ob__tmr { justify-content: center; } }
+@media (max-width: 720px) { .ob { margin-top: 40px; padding: 0 14px; } .ob__h { font-size: 26px; } .ob__card { grid-template-columns: 1fr; padding: 22px 18px; text-align: center; } .ob__card img { width: 170px; height: 170px; grid-row: auto; margin: 0 auto; } .ob__card > :not(img) { grid-column: 1; } .ob__pr { justify-content: center; } .ob__tmr { justify-content: center; } }
 </style>
 <style>
 .nvc__ladr, .ladr { margin: 2px 0 10px; font-size: 14px; font-weight: 600; color: var(--green); }
