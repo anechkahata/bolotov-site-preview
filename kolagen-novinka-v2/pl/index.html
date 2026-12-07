@@ -1069,8 +1069,6 @@ html.cart-lock { overflow: hidden; }
 /* ── owner 2026-12-07: crossed-out price in the green circle, countdown strip, hero promo line, study block ── */
 .nvo__ref { display: block; font-size: 20px; font-weight: 600; line-height: 1; text-decoration: line-through; text-decoration-thickness: 2px; opacity: .85; margin-bottom: 6px; }
 .akx .nvo__price { padding-top: 10px; }
-.nv2__promo { margin: 12px 0 0; font-size: 15px; color: #1f6b46; }
-.nv2__promo b { font-weight: 800; }
 .tmr { background: #222427; color: #fff; padding: 26px 16px 30px; text-align: center; }
 .tmr__lbl { margin: 0 0 14px; font-size: 15px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
 .tmr__grid { display: flex; justify-content: center; max-width: 620px; margin: 0 auto; }
@@ -1078,18 +1076,65 @@ html.cart-lock { overflow: hidden; }
 .tmr__grid > div:first-child { border-left: 0; }
 .tmr__grid b { display: block; font-size: 46px; font-weight: 500; line-height: 1.1; font-variant-numeric: tabular-nums; }
 .tmr__grid span { font-size: 14px; opacity: .8; }
-.sty { background: #1d1d20; color: #fff; padding: 56px 20px 48px; }
-.sty__in { max-width: 860px; margin: 0 auto; }
-.sty__h { margin: 0 0 16px; font-size: 42px; line-height: 1.08; font-weight: 600; }
-.sty__lead { margin: 0 0 14px; font-size: 19px; line-height: 1.5; }
-.sty__sub { margin: 0 0 18px; font-size: 16px; line-height: 1.5; opacity: .85; }
-.sty__tb { max-width: 640px; margin: 0 0 26px; }
-.sty__r { display: grid; grid-template-columns: minmax(0,1fr) 80px 80px; gap: 10px; padding: 9px 0; border-bottom: 1px solid rgba(255,255,255,.16); font-size: 16px; align-items: baseline; }
-.sty__r b { text-align: right; font-weight: 700; font-size: 18px; }
-.sty__r--h b { font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; opacity: .7; }
-.sty__btn { display: inline-block; padding: 14px 34px; border-radius: 40px; background: #1f8556; color: #fff; font-weight: 700; text-transform: uppercase; text-decoration: none; font-size: 15px; }
-.sty__fine { margin: 22px 0 0; font-size: 12.5px; line-height: 1.5; opacity: .7; max-width: 740px; }
-@media (max-width: 640px) { .sty__h { font-size: 30px; } .tmr__grid b { font-size: 34px; } .sty__r { grid-template-columns: minmax(0,1fr) 58px 58px; font-size: 15px; } }
+
+/* ── 2026-12-07 round 2: promo pill, study rings, cream card, order block ── */
+.nv2__promo { display: flex; align-items: center; justify-content: center; gap: 0; width: fit-content; max-width: 100%; margin: 20px auto 6px; padding: 9px 20px; border-radius: 40px; background: #e7f2ec; box-shadow: inset 0 0 0 1px rgba(31,133,86,.28); color: #1a6b46; font-size: 14.5px; line-height: 1.3; text-align: center; }
+.nv2__promo b { font-weight: 800; }
+.sty { padding: 60px 20px 56px; background: linear-gradient(180deg, #fbe9ef 0%, #fff6f1 100%); color: var(--ink); }
+.sty__in { max-width: 1060px; margin: 0 auto; text-align: center; }
+.sty__h { margin: 0 0 14px; font-size: 42px; line-height: 1.08; font-weight: 700; }
+.sty__lead { margin: 0 auto 10px; max-width: 720px; font-size: 18px; line-height: 1.5; }
+.sty__sub { margin: 0 auto 22px; max-width: 720px; font-size: 15.5px; line-height: 1.5; opacity: .75; }
+.sty__sw { display: inline-flex; gap: 6px; padding: 5px; border-radius: 40px; background: #fff; box-shadow: 0 6px 18px rgba(160,80,95,.12), inset 0 0 0 1.5px #c9a04a; margin-bottom: 30px; }
+.sty__sw button { padding: 11px 26px; border: 0; border-radius: 40px; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; color: #7a5a62; transition: background .2s, color .2s; }
+.sty__sw button[aria-pressed="true"] { background: var(--nv-pink); color: #fff; box-shadow: 0 6px 14px rgba(215,44,107,.3); }
+.rings { list-style: none; margin: 0 0 34px; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 18px; }
+.ring { padding: 22px 14px 18px; border-radius: 24px; background: #fff; box-shadow: 0 10px 26px rgba(160,80,95,.12), inset 0 0 0 1.5px rgba(201,160,74,.55); display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.ring:nth-child(5) { grid-column: 1 / 2; }
+.rings .ring span { font-size: 15px; line-height: 1.3; font-weight: 600; max-width: 170px; }
+.rg { position: relative; width: 128px; height: 128px; }
+.rg svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.rg circle { fill: none; stroke-width: 10; }
+.rg .tr { stroke: #f3e3e8; }
+.rg .pr { stroke: url(#rgGrad); stroke-linecap: round; stroke-dasharray: 326.7; stroke-dashoffset: calc(326.7 * (1 - var(--p) / 100)); transition: stroke-dashoffset .8s cubic-bezier(.3,.7,.2,1); }
+.rg b { position: absolute; inset: 0; display: flex; align-items: baseline; justify-content: center; padding-top: 38px; font-size: 38px; font-weight: 800; color: var(--nv-pink-text, #b3205a); }
+.rg b i { font-style: normal; }
+.rg b small { font-size: 17px; font-weight: 700; }
+.sty__btn { display: inline-block; padding: 15px 38px; border-radius: 40px; background: #1f8556; color: #fff; font-weight: 800; text-transform: uppercase; text-decoration: none; font-size: 15px; box-shadow: 0 10px 22px rgba(31,133,86,.28); }
+.sty__fine { margin: 24px auto 0; max-width: 740px; font-size: 12.5px; line-height: 1.5; opacity: .7; }
+@media (max-width: 959px) { .rings { grid-template-columns: repeat(3, minmax(0,1fr)); } .ring:nth-child(5) { grid-column: auto; } }
+@media (max-width: 640px) { .sty { padding: 44px 14px 44px; } .sty__h { font-size: 30px; } .rings { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 12px; } .rg { width: 104px; height: 104px; } .rg b { font-size: 31px; padding-top: 30px; } .rings .ring span { font-size: 14px; } .sty__sw button { padding: 10px 20px; } }
+@media (prefers-reduced-motion: reduce) { .rg .pr { transition: none; } }
+@media (min-width: 960px) { .sx__card--gift { order: -1; } }
+.sx__link { display: inline-block; margin: 2px 0 6px; padding: 12px 22px; border-radius: 40px; background: #fffdf8; color: #14352a; font-weight: 700; font-size: 14.5px; text-decoration: none; text-align: center; box-shadow: inset 0 0 0 1.5px #c9a04a; }
+.sx__price { margin: 0 0 12px; font-size: 15px; }
+.sx__price b { font-size: 20px; }
+/* order block (one product) */
+.ob { max-width: 980px; margin: 56px auto 34px; padding: 0 20px; text-align: center; }
+.ob__eb { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 40px; background: #e7f2ec; color: #1a7349; font-weight: 800; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
+.ob__h { margin: 0 0 24px; font-size: 36px; font-weight: 700; line-height: 1.12; }
+.ob__card { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 8px 30px; align-items: center; padding: 30px 32px; border-radius: 28px; background: #fff; text-align: left; box-shadow: 0 0 0 3px var(--nv-pink), 0 18px 44px rgba(215,44,107,.16); }
+.ob__card img { width: 220px; height: 220px; object-fit: contain; grid-row: 1 / span 4; }
+.ob__big { font-size: 16px; font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--nv-pink-text, #b3205a); }
+.ob__big b { font-size: 52px; letter-spacing: -.02em; margin-right: 4px; }
+.ob__big small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; text-transform: none; opacity: .75; }
+.ob__name { margin: 6px 0 0; font-size: 20px; font-weight: 800; }
+.ob__name small { display: block; font-size: 14px; font-weight: 500; opacity: .7; }
+.ob__pr { margin: 6px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
+.ob__pr s { font-size: 20px; font-weight: 600; opacity: .6; text-decoration-thickness: 2px; }
+.ob__pr b { font-size: 36px; font-weight: 800; }
+.ob__pr .ladr { flex-basis: 100%; font-size: 14.5px; font-weight: 600; color: #1a6b46; }
+.ob__gift { margin: 0; padding: 10px 14px; border-radius: 14px; background: #fbe6ee; font-size: 15px; font-weight: 600; }
+.ob__tmr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px; border-radius: 16px; background: #222427; color: #fff; }
+.ob__tmr > b { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
+.ob__tmr div { display: flex; gap: 10px; }
+.ob__tmr div > span { text-align: center; min-width: 46px; }
+.ob__tmr div b { display: block; font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ob__tmr div small { font-size: 11px; opacity: .75; }
+.ob__add { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; width: 100%; padding: 17px 20px; border: 0; border-radius: 40px; background: var(--nv-pink); color: #fff; cursor: pointer; font: inherit; font-size: 18px; font-weight: 800; box-shadow: 0 10px 22px rgba(215,44,107,.28); }
+.ob__add:hover { background: #bd2259; }
+.ob__add svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 720px) { .ob { margin-top: 40px; padding: 0 14px; } .ob__h { font-size: 26px; } .ob__card { grid-template-columns: 1fr; padding: 22px 18px; text-align: center; } .ob__card img { width: 170px; height: 170px; grid-row: auto; margin: 0 auto; } .ob__pr { justify-content: center; } .ob__tmr { justify-content: center; } }
 </style>
 <style>
 .nvc__ladr, .ladr { margin: 2px 0 10px; font-size: 14px; font-weight: 600; color: var(--green); }
@@ -1237,8 +1282,8 @@ document.addEventListener('DOMContentLoaded',kpFill);
           <span class="nv2__gift-t"><em>🎁 Prezent do zamówienia</em><b>Hyaluronic Acid + Vitamin C</b>60 kapsułek</span>
           <span class="nv2__gift-p"><s data-p="gv"></s><b data-p="zero"></b></span>
         </div>
-        <p class="nv2__promo" data-promo hidden><b data-tmdate></b><span data-tmleft></span></p>
         <a class="nv__btn nv2__go" href="#objednavka">Zamów nowość + prezent</a>
+        <p class="nv2__promo" data-promo hidden><b data-tmdate></b><span data-tmleft></span></p>
       </div>
     </div>
     <div class="nv2__pic">
@@ -1288,24 +1333,37 @@ document.addEventListener('DOMContentLoaded',kpFill);
      the same numbers as shots.md (week 8) plus the week-4 column from the PDF. Appearance wording, self-assessment, no
      percentage-point differences, participants named once in the footnote (CLAIMS.md §2). -->
 <section class="sty" id="studie">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="rgGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d72c6b"/><stop offset="1" stop-color="#c9a04a"/></linearGradient></defs></svg>
   <div class="sty__in">
     <h2 class="sty__h anim tx-rv">Pierwsze zmiany po 30 dniach</h2>
     <p class="sty__lead">Jeden shot dziennie — 10 000 mg hydrolizowanego kolagenu morskiego z witaminą C, cynkiem, biotyną i selenem.</p>
     <p class="sty__sub">W badaniu konsumenckim AN2331 kobiety same oceniały, jak wygląda ich skóra i paznokcie — po 4 i po 8 tygodniach stosowania. Odsetek pozytywnych odpowiedzi:</p>
-    <div class="sty__tb" role="table">
-      <div class="sty__r sty__r--h" role="row"><span></span><b>4 tygodnie</b><b>8 tygodni</b></div>
-      <div class="sty__r" role="row"><span>Skóra wygląda na bardziej nawilżoną</span><b data-i18n="no">83&nbsp;%</b><b data-i18n="no">89&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Skóra wygląda zdrowiej</span><b data-i18n="no">80&nbsp;%</b><b data-i18n="no">88&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Skóra jest miększa w dotyku</span><b data-i18n="no">83&nbsp;%</b><b data-i18n="no">88&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Skóra wygląda na pełniejszą</span><b data-i18n="no">74&nbsp;%</b><b data-i18n="no">83&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Skóra jest jędrniejsza w dotyku</span><b data-i18n="no">68&nbsp;%</b><b data-i18n="no">81&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Skóra wygląda promienniej</span><b data-i18n="no">76&nbsp;%</b><b data-i18n="no">79&nbsp;%</b></div>
-      <div class="sty__r" role="row"><span>Paznokcie wyglądają zdrowiej</span><b data-i18n="no">59&nbsp;%</b><b data-i18n="no">77&nbsp;%</b></div>
-    </div>
+    <div class="sty__sw" id="stySw" role="group"><button type="button" data-w="4" aria-pressed="true">4 tygodnie</button><button type="button" data-w="8" aria-pressed="false">8 tygodni</button></div>
+    <ul class="rings">
+      <li class="ring" data-w4="83" data-w8="89" style="--p:83"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">83</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda na bardziej nawilżoną</span></li>
+      <li class="ring" data-w4="80" data-w8="88" style="--p:80"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">80</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda zdrowiej</span></li>
+      <li class="ring" data-w4="83" data-w8="88" style="--p:83"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">83</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra jest miększa w dotyku</span></li>
+      <li class="ring" data-w4="74" data-w8="83" style="--p:74"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">74</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda na pełniejszą</span></li>
+      <li class="ring" data-w4="68" data-w8="81" style="--p:68"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">68</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra jest jędrniejsza w dotyku</span></li>
+      <li class="ring" data-w4="76" data-w8="79" style="--p:76"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">76</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda promienniej</span></li>
+      <li class="ring" data-w4="59" data-w8="77" style="--p:59"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">59</i><small data-i18n="no">&nbsp;%</small></b></div><span>Paznokcie wyglądają zdrowiej</span></li>
+    </ul>
     <a class="sty__btn" href="#objednavka">Zamów</a>
     <p class="sty__fine">Badanie AN2331 (Cue Consumer Research, Wielka Brytania): wzięło w nim udział 130 kobiet, po 4 tygodniach odpowiedziało 116, po 8 tygodniach 115. To ocena samych uczestniczek, a nie pomiar kliniczny. Wynik jest indywidualny.</p>
   </div>
 </section>
+<script>
+/* study block: the 4 / 8 weeks switch moves the rings and the figures (numbers from AN2331, p. 5 of 01-issledovanie-kollagen.pdf) */
+(function () {
+  var sw = document.getElementById('stySw'); if (!sw) return;
+  var rs = [].slice.call(document.querySelectorAll('.sty .ring'));
+  function set(w) {
+    [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); });
+    rs.forEach(function (r) { var v = r.getAttribute('data-w' + w); r.style.setProperty('--p', v); r.querySelector('i').textContent = v; });
+  }
+  sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.w); });
+})();
+</script>
 
 <!-- ─── Popis produktu ─────────────────────────────────────────────────── -->
 <!-- «Popis produktu» + «Výhody» in one block (owner 2026-11-04); since 2026-12-07 only Marine Collagen Shots (no tabs).
@@ -1476,6 +1534,19 @@ document.addEventListener('DOMContentLoaded',kpFill);
           <tr><td>Witamina C</td><td>24 mg</td><td>30 %*</td></tr>
         </table><p class="sx__fine">* % referencyjnej wartości spożycia (RWS).</p></div></details>
     </article>
+    <article class="sx__card sx__card--cream">
+      <span class="sx__tag sx__tag--gift">Mamy też</span>
+      <div class="sx__pic"><img width="400" height="400" loading="lazy" decoding="async" src="../img/sx-krem.webp" alt="Krem na noc Collagen Deluxe, 50 ml"></div>
+      <h3 class="sx__name">Collagen Deluxe</h3>
+      <ul class="sx__facts">
+        <li><i><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg></i><span>Krem na noc, <u>50 ml</u>. Swedish Collagen, Swedish Nutra AB, Szwecja.</span></li>
+        <li><i><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.6h17M8 3v4M16 3v4"/></svg></i><span>Nakłada się wieczorem na oczyszczoną skórę.</span></li>
+      </ul>
+      <p class="sx__price"><span data-mk="PL"><b data-i18n="no">129 zł</b></span></p>
+      
+      
+      <a class="sx__link" data-mk="PL" href="https://hatavia.eu/pl/#cream" target="_blank" rel="noopener">Dostępny na hatavia.eu</a>
+    </article>
   </div>
 </section>
 <script>
@@ -1528,6 +1599,21 @@ document.querySelectorAll('.sx__acc').forEach(function(d){ d.addEventListener('t
 
 <!-- ─── Objednávkový formulář ──────────────────────────────────────────── -->
 
+<!-- ─── Blok objednávky — ONE product (owner 2026-12-07). Prices from the @catalog block (SC/SHOT/20 incl. the 3+ ladder);
+     the crossed-out price and the countdown read PROMO_REF / PROMO_END. Preview: orders are blocked (CB_DRAFT). -->
+<section class="ob" id="vyber">
+  <p class="ob__eb">Poleca Centrum Bolotova</p>
+  <h2 class="ob__h anim tx-rv">Zamów Marine Collagen Shots</h2>
+  <div class="ob__card">
+    <img width="600" height="600" loading="lazy" decoding="async" src="../img/sc-shot-20-hyalu-cut-400.webp" alt="Marine Collagen Shots i Hyaluronic Acid + Vitamin C">
+    <p class="ob__big"><b data-i18n="no">20</b> shotów<small>po 25 ml</small></p>
+    <p class="ob__name">Marine Collagen Shots<small>Szwecja · poleca Centrum Bolotova</small></p>
+    <div class="ob__pr"><s data-p="ref" data-promo></s><b data-p="u:s20"></b><span class="ladr">Od <span data-p="lq:s20"></span> opakowań – <span data-p="lu:s20"></span></span></div>
+    <p class="ob__gift">🎁 + Hyaluronic Acid + Vitamin C (<span data-p="gv"></span>) w prezencie</p>
+    <div class="ob__tmr" data-promo hidden><b data-tmdate></b><div><span><b data-tm="d">0</b><small>Dni</small></span><span><b data-tm="h">00</b><small>Godziny</small></span><span><b data-tm="m">00</b><small>Minuty</small></span><span><b data-tm="s">00</b><small>Sekundy</small></span></div></div>
+    <button class="ob__add" type="button" data-cart="buy" data-prod="s20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 12.2H6.3z"/><path d="M8.8 8V6.6a3.2 3.2 0 016.4 0V8"/></svg>Do koszyka</button>
+  </div>
+</section>
 <section class="ord" id="objednavka">
   <div class="ord__bg"></div>
   <div class="ord__card"></div>
