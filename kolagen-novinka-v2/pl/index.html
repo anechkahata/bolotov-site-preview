@@ -1139,6 +1139,25 @@ html.cart-lock { overflow: hidden; }
 .ob__add:hover { filter: brightness(1.05); transform: translateY(-1px); }
 .ob__add svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .ob__gift { display: block; margin: 14px 0 0; padding: 12px 18px; border-radius: 16px; background: #fffdf8; box-shadow: inset 0 0 0 1.5px #c9a04a; font-size: 17px; font-weight: 700; line-height: 1.35; color: #14352a; }
+/* gift tag over the order photo: arrow tip sits on the jar's bow (jar centre ~78% across, cap top ~36% down the picture) */
+.ob__ph { position: relative; width: 100%; max-width: 520px; }
+.ob__ph img { display: block; width: 100%; height: auto; }
+.ob__gtag { position: absolute; left: 78%; top: 34.5%; translate: -70% calc(-100% - 11px); z-index: 2; padding: 9px 18px 10px; border-radius: 14px;
+  background: linear-gradient(160deg, #0b5f8f 0%, #06345c 55%, #03203d 100%); color: #fff; border: 1.5px solid rgba(110,185,222,.75);
+  text-align: center; line-height: 1.15; white-space: nowrap; box-shadow: 0 10px 26px rgba(3,32,61,.4); }
+.ob__gtag:after { content: ""; position: absolute; left: 70%; bottom: -11px; margin-left: -11px; border: 11px solid transparent; border-bottom: 0; border-top-color: #03203d; }
+.ob__gtag em { display: block; font-style: normal; font-weight: 800; font-size: 18px; letter-spacing: .06em; text-transform: uppercase; }
+.ob__gtag small { display: block; font-size: 13px; font-weight: 600; margin-top: 3px; color: #bfe3f4; }
+.ob__gtag > span { display: block; font-size: 14px; margin-top: 3px; }
+.ob__gtag s { opacity: .75; }
+.ob__gtag b { font-weight: 800; }
+@media (max-width: 880px) {
+  .ob__ph { max-width: 320px; }
+  .ob__gtag { padding: 6px 11px 7px; border-radius: 11px; translate: -74% calc(-100% - 8px); }
+  .ob__gtag:after { left: 74%; bottom: -8px; margin-left: -8px; border-width: 8px; border-bottom: 0; }
+  .ob__gtag em { font-size: 13px; }
+  .ob__gtag small, .ob__gtag > span { font-size: 11px; }
+}
 .ob__tmr { margin-top: 14px; }
 .ob__tmr > b { display: block; padding: 8px 14px; border-radius: 40px; background: linear-gradient(180deg,#e23a78,#c9185a); color: #fff; text-align: center; font-size: 17px; font-weight: 800; }
 .ob__tmr > div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 8px; }
@@ -1639,7 +1658,11 @@ document.querySelectorAll('.sx__acc').forEach(function(d){ d.addEventListener('t
     <h2 class="ob__h anim tx-rv">Zamów Marine Collagen Shots</h2>
     <div class="ob__grid">
       <div class="ob__pic">
-        <img width="1646" height="1358" loading="lazy" decoding="async" src="../img/order-pack-d-1000.webp" srcset="../img/order-pack-d-1000.webp 1000w, ../img/order-pack-d-1646.webp 1646w" sizes="(max-width: 880px) 320px, 470px" alt="Marine Collagen Shots i Hyaluronic Acid + Vitamin C">
+        <div class="ob__ph">
+          <img width="1174" height="1128" loading="lazy" decoding="async" src="../img/order-pack-f-1000.webp" srcset="../img/order-pack-f-1000.webp 1000w, ../img/order-pack-f-1174.webp 1174w" sizes="(max-width: 880px) 320px, 470px" alt="Marine Collagen Shots i Hyaluronic Acid + Vitamin C">
+          <!-- owner 2026-12-07: the gift tag is HTML over the photo (per-language text, catalog price), not baked into the picture -->
+          <span class="ob__gtag" aria-hidden="true"><em>🎁 Prezent</em><small>Hyaluronic Acid + Vitamin C</small><span><s data-p="gv"></s> <b data-p="zero"></b></span></span>
+        </div>
         <p class="ob__chip"><b data-i18n="no">20</b> shotów <small>po 25 ml</small></p>
       </div>
       <div class="ob__panel">
