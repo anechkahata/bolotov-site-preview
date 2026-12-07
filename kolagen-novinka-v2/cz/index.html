@@ -1609,13 +1609,14 @@ document.addEventListener('DOMContentLoaded',kpFill);
 </section>
 <script>
 /* FAQ fold: «Zobrazit všechny otázky» / «Skrýt otázky»; opening a half-hidden question unfolds the list too */
-(function(){ var l=document.getElementById('fqList'), b=document.querySelector('.fq__more'); if(!l||!b) return;
+/* runs after the page is parsed: this script sits above the FAQ, so run at once it found no list and no button (dead button, fixed 2026-12-07) */
+document.addEventListener('DOMContentLoaded', function(){ var l=document.getElementById('fqList'), b=document.querySelector('.fq__more'); if(!l||!b) return;
   function set(open){ l.classList.toggle('is-folded',!open); b.setAttribute('aria-expanded',open?'true':'false');
     b.firstChild.textContent = open ? 'Skrýt otázky' : 'Zobrazit všechny otázky'; }
   b.addEventListener('click', function(){ var open=l.classList.contains('is-folded'); set(open);
     if(!open){ l.querySelectorAll('.fq__row[open]').forEach(function(d){ d.open=false; }); document.getElementById('otazky').scrollIntoView({block:'start'}); } });
   l.querySelectorAll('.fq__row').forEach(function(d){ d.addEventListener('toggle', function(){ if(d.open && l.classList.contains('is-folded')) set(true); }); });
-})();
+});
 /* FAQ links «Složení» / «Dávkování»: scroll down to the composition block and open that fold-out on the novinka card */
 document.querySelectorAll('.fq__go[data-acc]').forEach(function(a){ a.addEventListener('click', function(e){
   var card=document.querySelector('.sx__card--new'), sec=document.getElementById('slozeni'); if(!card||!sec) return;
