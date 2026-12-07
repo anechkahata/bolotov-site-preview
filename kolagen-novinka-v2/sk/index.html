@@ -1610,11 +1610,11 @@ document.querySelectorAll('.sx__acc').forEach(function(d){ d.addEventListener('t
             pl: { pre: 'Promocja do ', left: 'jeszcze ', d: ' d ', h: ' godz. ', loc: 'pl-PL' } };
   var lang = L[document.documentElement.lang] || L.cs;
   var date = new Date(end).toLocaleDateString(lang.loc, { day: 'numeric', month: 'long', timeZone: 'Europe/Prague' });
-  [].forEach.call(document.querySelectorAll('[data-tmdate]'), function (e) { e.textContent = lang.pre + date; });
   function two(n) { return (n < 10 ? '0' : '') + n; }
   var t;
   function tick() {
     var left = end - Date.now(), promo = [].slice.call(document.querySelectorAll('[data-promo]'));
+    [].forEach.call(document.querySelectorAll('[data-tmdate]'), function (e) { if (!e.textContent) e.textContent = lang.pre + date; });
     if (left <= 0) { promo.forEach(function (e) { e.hidden = true; }); clearInterval(t); return; }
     var s = Math.floor(left / 1000), d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60);
     promo.forEach(function (e) { e.hidden = false; });
