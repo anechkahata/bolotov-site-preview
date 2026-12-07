@@ -2128,7 +2128,8 @@ document.querySelectorAll('.sx__acc').forEach(function(d){ d.addEventListener('t
     var a = document.querySelectorAll(sel);
     for (var i = 0; i < a.length; i++) { a[i].setAttribute('data-cart', 'buy'); a[i].setAttribute('data-prod', prod); }
   }
-  wire('.nvc--new .nv__btn, .nv2__offer .nv__btn, .nv3__card, .nv3__ribbon, .nvo__btn', 's20');
+  /* .sty__btn / .hero__btn (owner 2026-12-07): they still pointed at the hidden #objednavka form, so a click did nothing */
+  wire('.nvc--new .nv__btn, .nv2__offer .nv__btn, .nv3__card, .nv3__ribbon, .nvo__btn, .sty__btn, .hero__btn', 's20');
 
   /* the order form follows the picker: sku + the canon price per box at that quantity (3+ ladder) */
   var f = document.querySelector('.ord__form');
