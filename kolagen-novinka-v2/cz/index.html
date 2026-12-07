@@ -173,6 +173,10 @@ html.v1 .nv--1, html.v2 .nv--2, html.v3 .nv--3 { display: block; }
 .nv2__offer { max-width: 600px; padding: 18px 22px; border-radius: 24px; background: #fff; box-shadow: 0 0 0 3px var(--nv-pink), 0 14px 40px rgba(215,44,107,.15); }
 .nv2__price { margin: 0 0 4px; font-size: 18px; }
 .nv2__price b { font-size: 36px; margin-right: 6px; }
+/* owner 2026-12-07: «(místo 2 670 Kč)» after «za 20 shotů» — small, grey, wraps under the price as one piece on narrow screens */
+.nv2__was { display: inline-block; white-space: nowrap; font-size: 15px; font-weight: 400; color: #6f6f6f; }
+.nv2__was::before { content: "("; }
+.nv2__was::after { content: ")"; }
 .nv2__alt {
   display: flex; align-items: center; gap: 12px; max-width: 470px; margin-top: 18px; padding: 10px 14px 10px 10px;
   border-radius: 18px; background: rgba(255,255,255,.6); color: var(--ink); text-decoration: none; font-size: 14px; line-height: 1.4;
@@ -1310,7 +1314,8 @@ document.addEventListener('DOMContentLoaded',kpFill);
       <h1 class="nv__h1 nv2__h1"><span class="nv2__ln">20 shotů kolagenu</span><br><span class="nv2__ln">+ <span class="nv2__ul">dárek</span></span></h1>
       <p class="nv__lead nv2__lead">Marine Collagen Shots ze Švédska — nový kolagen, který doporučuje Centrum Bolotova. 10 000 mg mořského kolagenu v každém shotu, s vitaminem C, biotinem a zinkem.</p>
       <div class="nv2__offer">
-        <p class="nv2__price"><b data-p="u:s20"></b> za 20 shotů</p>
+        <!-- ref price per owner decision 2026-12-07, confirm legal basis («(místo 2 670 Kč)» reads PROMO_REF like the crossed-out price) -->
+        <p class="nv2__price"><b data-p="u:s20"></b> za 20 shotů <span class="nv2__was" data-promo><span>místo</span> <span data-p="ref"></span></span></p>
         <div class="nv2__gift">
           <img src="../img/cart-hyalu-160.jpg" width="160" height="160" alt="">
           <span class="nv2__gift-t"><em>🎁 Dárek k objednávce</em><b>Hyaluronic Acid + Vitamin C</b>60 kapslí</span>
