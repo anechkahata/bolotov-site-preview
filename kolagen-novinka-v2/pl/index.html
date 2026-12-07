@@ -1078,21 +1078,24 @@ html.cart-lock { overflow: hidden; }
 .tmr__grid span { font-size: 14px; opacity: .8; }
 
 /* ── 2026-12-07 round 2: promo pill, study rings, cream card, order block ── */
-.nv2__promo { display: flex; align-items: center; justify-content: center; gap: 0; width: fit-content; max-width: 100%; margin: 20px auto 6px; padding: 9px 20px; border-radius: 40px; background: #e7f2ec; box-shadow: inset 0 0 0 1px rgba(31,133,86,.28); color: #1a6b46; font-size: 14.5px; line-height: 1.3; text-align: center; }
-.nv2__promo b { font-weight: 800; }
-.nv2__promo span { margin-left: .4em; }
+.nv2__promo { margin: 22px 0 10px; padding: 0; font-size: 15px; line-height: 1.4; text-align: center; color: #5b6b63; }
+.nv2__promo b { font-weight: 800; color: #1a6b46; }
+.nv2__promo span { margin-left: .4em; font-weight: 400; }
 .sty { padding: 60px 20px 56px; background: linear-gradient(180deg, #fbe9ef 0%, #fff6f1 100%); color: var(--ink); }
-.sty__in { max-width: 1060px; margin: 0 auto; text-align: center; }
+.sty__in { max-width: 1200px; margin: 0 auto; text-align: center; }
 .sty__h { margin: 0 0 14px; font-size: 42px; line-height: 1.08; font-weight: 700; }
 .sty__lead { margin: 0 auto 10px; max-width: 720px; font-size: 18px; line-height: 1.5; }
 .sty__sub { margin: 0 auto 22px; max-width: 720px; font-size: 15.5px; line-height: 1.5; opacity: .75; }
 .sty__sw { display: inline-flex; gap: 6px; padding: 5px; border-radius: 40px; background: #fff; box-shadow: 0 6px 18px rgba(160,80,95,.12), inset 0 0 0 1.5px #c9a04a; margin-bottom: 30px; }
 .sty__sw button { padding: 11px 26px; border: 0; border-radius: 40px; background: none; cursor: pointer; font: inherit; font-size: 15px; font-weight: 700; color: #7a5a62; transition: background .2s, color .2s; }
 .sty__sw button[aria-pressed="true"] { background: var(--nv-pink); color: #fff; box-shadow: 0 6px 14px rgba(215,44,107,.3); }
-.rings { list-style: none; margin: 0 0 34px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px; }
+.rings { list-style: none; margin: 0 0 34px; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; align-items: stretch; }
 .ring { padding: 22px 14px 18px; border-radius: 24px; background: #fff; box-shadow: 0 10px 26px rgba(160,80,95,.12), inset 0 0 0 1.5px rgba(201,160,74,.55); display: flex; flex-direction: column; align-items: center; gap: 12px; }
-.rings .ring { flex: 0 0 calc(25% - 14px); box-sizing: border-box; }
-.rings .ring span { font-size: 15px; line-height: 1.3; font-weight: 600; max-width: 170px; }
+.rings .ring { flex: 1 1 0; min-width: 0; box-sizing: border-box; }
+.rings .ring span + span { margin-top: -6px; }
+.rings .ring span + span::before { content: "· "; color: #c9a04a; }
+@media (min-width: 1100px) { .sty__lead, .sty__sub { max-width: none; white-space: nowrap; } .sty__sub { font-size: 15px; } .rg { width: 112px; height: 112px; } .rg b { font-size: 32px; padding-top: 32px; } }
+.rings .ring span { font-size: 14px; line-height: 1.3; font-weight: 600; max-width: 190px; }
 .rg { position: relative; width: 128px; height: 128px; }
 .rg svg { width: 100%; height: 100%; transform: rotate(-90deg); }
 .rg circle { fill: none; stroke-width: 10; }
@@ -1103,40 +1106,45 @@ html.cart-lock { overflow: hidden; }
 .rg b small { font-size: 17px; font-weight: 700; }
 .sty__btn { display: inline-block; padding: 15px 38px; border-radius: 40px; background: #1f8556; color: #fff; font-weight: 800; text-transform: uppercase; text-decoration: none; font-size: 15px; box-shadow: 0 10px 22px rgba(31,133,86,.28); }
 .sty__fine { margin: 24px auto 0; max-width: 740px; font-size: 12.5px; line-height: 1.5; opacity: .7; }
-@media (max-width: 959px) { .rings .ring { flex-basis: calc(33.333% - 12px); } }
-@media (max-width: 640px) { .sty { padding: 44px 14px 44px; } .sty__h { font-size: 30px; } .rings { gap: 12px; } .rings .ring { flex-basis: calc(50% - 6px); } .rg { width: 104px; height: 104px; } .rg b { font-size: 31px; padding-top: 30px; } .rings .ring span { font-size: 14px; } .sty__sw button { padding: 10px 20px; } }
+@media (max-width: 1099px) { .rings .ring { flex: 0 0 calc(33.333% - 11px); } }
+@media (max-width: 640px) { .sty { padding: 44px 14px 44px; } .sty__h { font-size: 30px; } .rings { gap: 12px; } .rings .ring { flex: 0 0 calc(50% - 6px); } .rg { width: 104px; height: 104px; } .rg b { font-size: 31px; padding-top: 30px; } .rings .ring span { font-size: 14px; } .sty__sw button { padding: 10px 20px; } }
 @media (prefers-reduced-motion: reduce) { .rg .pr { transition: none; } }
 @media (min-width: 960px) { .sx__card--gift { order: -1; } }
 .sx__link { display: inline-block; margin: 2px 0 6px; padding: 12px 22px; border-radius: 40px; background: #fffdf8; color: #14352a; font-weight: 700; font-size: 14.5px; text-decoration: none; text-align: center; box-shadow: inset 0 0 0 1.5px #c9a04a; }
 .sx__price { margin: 0 0 12px; font-size: 15px; text-align: center; }
 .sx__price b { font-size: 20px; }
 /* order block (one product) */
-.ob { max-width: 980px; margin: 56px auto 34px; padding: 0 20px; text-align: center; }
-.ob__eb { display: inline-block; margin: 0 0 10px; padding: 6px 14px; border-radius: 40px; background: #e7f2ec; color: #1a7349; font-weight: 800; font-size: 12.5px; letter-spacing: .05em; text-transform: uppercase; }
-.ob__h { margin: 0 0 24px; font-size: 36px; font-weight: 700; line-height: 1.12; }
-.ob__card { position: relative; display: grid; grid-template-columns: 220px minmax(0,1fr); gap: 8px 30px; align-items: center; padding: 30px 32px; border-radius: 28px; background: #fff; text-align: left; box-shadow: 0 0 0 3px var(--nv-pink), 0 18px 44px rgba(215,44,107,.16); }
-.ob__card img { width: 220px; height: 220px; object-fit: contain; grid-row: 1 / span 6; grid-column: 1; }
-.ob__card > :not(img) { grid-column: 2; }
-.ob__big { font-size: 16px; font-weight: 700; text-transform: uppercase; line-height: 1; color: var(--nv-pink-text, #b3205a); }
-.ob__big b { font-size: 52px; letter-spacing: -.02em; margin-right: 4px; }
-.ob__big small { display: block; margin-top: 4px; font-size: 13px; font-weight: 600; text-transform: none; opacity: .75; }
-.ob__name { margin: 6px 0 0; font-size: 20px; font-weight: 800; }
-.ob__name small { display: block; font-size: 14px; font-weight: 500; opacity: .7; }
-.ob__pr { margin: 6px 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; }
-.ob__pr s { font-size: 20px; font-weight: 600; opacity: .6; text-decoration-thickness: 2px; }
-.ob__pr b { font-size: 36px; font-weight: 800; }
-.ob__pr .ladr { flex-basis: 100%; font-size: 14.5px; font-weight: 600; color: #1a6b46; }
-.ob__gift { margin: 0; padding: 10px 14px; border-radius: 14px; background: #fbe6ee; font-size: 15px; font-weight: 600; }
-.ob__tmr { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 10px 16px; border-radius: 16px; background: #222427; color: #fff; }
-.ob__tmr > b { font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase; opacity: .85; font-weight: 600; }
-.ob__tmr div { display: flex; gap: 10px; }
-.ob__tmr div > span { text-align: center; min-width: 46px; }
-.ob__tmr div b { display: block; font-size: 24px; font-weight: 600; line-height: 1.1; font-variant-numeric: tabular-nums; }
-.ob__tmr div small { font-size: 11px; opacity: .75; }
-.ob__add { display: inline-flex; align-items: center; justify-content: center; gap: 10px; margin-top: 8px; width: 100%; padding: 17px 20px; border: 0; border-radius: 40px; background: var(--nv-pink); color: #fff; cursor: pointer; font: inherit; font-size: 18px; font-weight: 800; box-shadow: 0 10px 22px rgba(215,44,107,.28); }
-.ob__add:hover { background: #bd2259; }
-.ob__add svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-@media (max-width: 720px) { .ob { margin-top: 40px; padding: 0 14px; } .ob__h { font-size: 26px; } .ob__card { grid-template-columns: 1fr; padding: 22px 18px; text-align: center; } .ob__card img { width: 170px; height: 170px; grid-row: auto; margin: 0 auto; } .ob__card > :not(img) { grid-column: 1; } .ob__pr { justify-content: center; } .ob__tmr { justify-content: center; } }
+
+/* order block, design from the GPT mockup variant A (2026-12-07) */
+.ob { padding: 56px 20px 40px; }
+.ob__card { position: relative; max-width: 1060px; margin: 0 auto; padding: 30px 34px 34px; border-radius: 30px; background: #fff; text-align: center; box-shadow: 0 0 0 1.5px #c9a04a, 0 22px 54px rgba(160,80,95,.16); }
+.ob__eb { display: inline-block; margin: 0 0 12px; padding: 8px 22px; border-radius: 40px; background: linear-gradient(180deg,#2c9a69,#1f8556); color: #fff; font-weight: 800; font-size: 14px; letter-spacing: .03em; box-shadow: 0 6px 14px rgba(31,133,86,.25); }
+.ob__h { display: flex; align-items: center; justify-content: center; gap: 22px; margin: 0 0 26px; font-size: 38px; font-weight: 800; line-height: 1.1; color: #14352a; }
+.ob__h::before, .ob__h::after { content: ""; flex: 0 1 110px; height: 1.5px; background: linear-gradient(90deg, transparent, #c9a04a); }
+.ob__h::after { transform: scaleX(-1); }
+.ob__grid { display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 30px; align-items: center; text-align: left; }
+.ob__pic { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.ob__pic img { width: 100%; max-width: 470px; height: auto; aspect-ratio: 1; object-fit: contain; }
+.ob__chip { margin: 0; padding: 9px 24px; border-radius: 40px; background: #fff; box-shadow: inset 0 0 0 1.5px #1f8556; color: #14352a; font-weight: 800; font-size: 18px; }
+.ob__chip small { font-size: inherit; font-weight: 700; }
+.ob__panel { padding: 26px 28px 24px; border-radius: 26px; background: linear-gradient(180deg,#fbe6ee,#fdf0ee); }
+.ob__name { margin: 0 0 4px; font-size: 30px; font-weight: 800; line-height: 1.1; color: #14352a; }
+.ob__name small { display: block; margin-top: 6px; font-size: 16px; font-weight: 700; color: #a8761f; }
+.ob__pr { margin: 14px 0 10px; display: flex; flex-direction: column; align-items: flex-start; gap: 0; }
+.ob__pr s { font-size: 24px; font-weight: 600; color: #8b2a4a; opacity: .85; text-decoration-thickness: 2.5px; }
+.ob__pr b { font-size: 60px; line-height: 1; font-weight: 800; letter-spacing: -.02em; color: #b3205a; }
+.ob__lad { display: inline-block; margin: 0 0 16px; padding: 7px 18px; border-radius: 40px; background: linear-gradient(180deg,#2c9a69,#1f8556); color: #fff; font-weight: 800; font-size: 16px; }
+.ob__add { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; padding: 18px 20px; border: 0; border-radius: 40px; background: linear-gradient(180deg,#e23a78,#c9185a); color: #fff; cursor: pointer; font: inherit; font-size: 22px; font-weight: 800; box-shadow: 0 12px 26px rgba(215,44,107,.35); }
+.ob__add:hover { filter: brightness(1.05); transform: translateY(-1px); }
+.ob__add svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.ob__gift { display: flex; align-items: center; margin: 14px 0 0; padding: 12px 18px; border-radius: 16px; background: #fffdf8; box-shadow: inset 0 0 0 1.5px #c9a04a; font-size: 17px; font-weight: 700; line-height: 1.35; color: #14352a; }
+.ob__tmr { margin-top: 14px; }
+.ob__tmr > b { display: block; padding: 8px 14px; border-radius: 40px; background: linear-gradient(180deg,#e23a78,#c9185a); color: #fff; text-align: center; font-size: 17px; font-weight: 800; }
+.ob__tmr > div { display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; margin-top: 8px; }
+.ob__tmr > div > span { padding: 8px 4px 6px; border-radius: 14px; background: #fff; box-shadow: inset 0 0 0 1px rgba(215,44,107,.25); text-align: center; color: #14352a; }
+.ob__tmr > div b { display: block; font-size: 28px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.ob__tmr > div small { font-size: 13px; font-weight: 600; }
+@media (max-width: 880px) { .ob { padding: 40px 12px 30px; } .ob__card { padding: 22px 16px 22px; } .ob__h { font-size: 26px; gap: 10px; } .ob__h::before, .ob__h::after { flex-basis: 24px; } .ob__grid { grid-template-columns: 1fr; gap: 18px; } .ob__pic img { max-width: 320px; } .ob__panel { padding: 20px 16px 18px; } .ob__name { font-size: 24px; } .ob__pr b { font-size: 48px; } .ob__add { font-size: 20px; } .ob__gift { font-size: 15px; } }
 </style>
 <style>
 .nvc__ladr, .ladr { margin: 2px 0 10px; font-size: 14px; font-weight: 600; color: var(--green); }
@@ -1341,29 +1349,48 @@ document.addEventListener('DOMContentLoaded',kpFill);
     <p class="sty__lead">Jeden shot dziennie — 10 000 mg hydrolizowanego kolagenu morskiego z witaminą C, cynkiem, biotyną i selenem.</p>
     <p class="sty__sub">W badaniu konsumenckim AN2331 kobiety same oceniały, jak wygląda ich skóra i paznokcie — po 4 i po 8 tygodniach stosowania. Odsetek pozytywnych odpowiedzi:</p>
     <div class="sty__sw" id="stySw" role="group"><button type="button" data-w="4" aria-pressed="true">4 tygodnie</button><button type="button" data-w="8" aria-pressed="false">8 tygodni</button></div>
-    <ul class="rings">
-      <li class="ring" data-w4="83" data-w8="89" style="--p:83"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">83</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda na bardziej nawilżoną</span></li>
-      <li class="ring" data-w4="80" data-w8="88" style="--p:80"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">80</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda zdrowiej</span></li>
-      <li class="ring" data-w4="83" data-w8="88" style="--p:83"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">83</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra jest miększa w dotyku</span></li>
-      <li class="ring" data-w4="74" data-w8="83" style="--p:74"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">74</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda na pełniejszą</span></li>
-      <li class="ring" data-w4="68" data-w8="81" style="--p:68"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">68</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra jest jędrniejsza w dotyku</span></li>
-      <li class="ring" data-w4="76" data-w8="79" style="--p:76"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">76</i><small data-i18n="no">&nbsp;%</small></b></div><span>Skóra wygląda promienniej</span></li>
-      <li class="ring" data-w4="59" data-w8="77" style="--p:59"><div class="rg"><svg viewBox="0 0 120 120" aria-hidden="true"><circle class="tr" cx="60" cy="60" r="52"/><circle class="pr" cx="60" cy="60" r="52"/></svg><b><i data-i18n="no">59</i><small data-i18n="no">&nbsp;%</small></b></div><span>Paznokcie wyglądają zdrowiej</span></li>
+    <ul class="sty__src" hidden>
+      <li data-w4="83" data-w8="89">Skóra wygląda na bardziej nawilżoną</li>
+      <li data-w4="80" data-w8="88">Skóra wygląda zdrowiej</li>
+      <li data-w4="83" data-w8="88">Skóra jest miększa w dotyku</li>
+      <li data-w4="74" data-w8="83">Skóra wygląda na pełniejszą</li>
+      <li data-w4="68" data-w8="81">Skóra jest jędrniejsza w dotyku</li>
+      <li data-w4="76" data-w8="79">Skóra wygląda promienniej</li>
+      <li data-w4="59" data-w8="77">Paznokcie wyglądają zdrowiej</li>
     </ul>
+    <ul class="rings" id="rings"></ul>
     <a class="sty__btn" href="#objednavka">Zamów</a>
     <p class="sty__fine">Badanie AN2331 (Cue Consumer Research, Wielka Brytania): wzięło w nim udział 130 kobiet, po 4 tygodniach odpowiedziało 116, po 8 tygodniach 115. To ocena samych uczestniczek, a nie pomiar kliniczny. Wynik jest indywidualny.</p>
   </div>
 </section>
 <script>
-/* study block: the 4 / 8 weeks switch moves the rings and the figures (numbers from AN2331, p. 5 of 01-issledovanie-kollagen.pdf) */
+/* study block: the rings are built from the list above for the chosen period; the same figure = ONE ring with all its labels
+   (numbers: AN2331, p. 5 of 01-issledovanie-kollagen.pdf; week 4 → 83 % twice, week 8 → 88 % twice) */
 (function () {
-  var sw = document.getElementById('stySw'); if (!sw) return;
-  var rs = [].slice.call(document.querySelectorAll('.sty .ring'));
-  function set(w) {
-    [].forEach.call(sw.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.dataset.w === w ? 'true' : 'false'); });
-    rs.forEach(function (r) { var v = r.getAttribute('data-w' + w); r.style.setProperty('--p', v); r.querySelector('i').textContent = v; });
+  var sw = document.getElementById('stySw'), box = document.getElementById('rings'); if (!sw || !box) return;
+  var src = [].map.call(document.querySelectorAll('.sty__src li'), function (li) { return { a: +li.getAttribute('data-w4'), b: +li.getAttribute('data-w8'), t: li.textContent.trim() }; });
+  var NS = 'http://www.w3.org/2000/svg';
+  function ring(v, labels) {
+    var li = document.createElement('li'); li.className = 'ring'; li.style.setProperty('--p', 0);
+    var rg = document.createElement('div'); rg.className = 'rg';
+    var s = document.createElementNS(NS, 'svg'); s.setAttribute('viewBox', '0 0 120 120'); s.setAttribute('aria-hidden', 'true');
+    ['tr', 'pr'].forEach(function (c) { var k = document.createElementNS(NS, 'circle'); k.setAttribute('class', c); k.setAttribute('cx', 60); k.setAttribute('cy', 60); k.setAttribute('r', 52); s.appendChild(k); });
+    var b = document.createElement('b'); b.innerHTML = '<i>' + v + '</i><small>&nbsp;%</small>';
+    rg.appendChild(s); rg.appendChild(b); li.appendChild(rg);
+    labels.forEach(function (t) { var sp = document.createElement('span'); sp.textContent = t; li.appendChild(sp); });
+    return li;
   }
-  sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.dataset.w); });
+  function set(w) {
+    [].forEach.call(sw.querySelectorAll('button'), function (x) { x.setAttribute('aria-pressed', x.getAttribute('data-w') === w ? 'true' : 'false'); });
+    var g = {}, order = [];
+    src.forEach(function (s) { var v = w === '4' ? s.a : s.b; if (!g[v]) { g[v] = []; order.push(v); } g[v].push(s.t); });
+    box.innerHTML = '';
+    var made = order.map(function (v) { var li = ring(v, g[v]); box.appendChild(li); return [li, v]; });
+    box.setAttribute('data-n', order.length);
+    requestAnimationFrame(function () { requestAnimationFrame(function () { made.forEach(function (m) { m[0].style.setProperty('--p', m[1]); }); }); });
+  }
+  sw.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) set(b.getAttribute('data-w')); });
+  set('4');
 })();
 </script>
 
@@ -1604,16 +1631,23 @@ document.querySelectorAll('.sx__acc').forEach(function(d){ d.addEventListener('t
 <!-- ─── Blok objednávky — ONE product (owner 2026-12-07). Prices from the @catalog block (SC/SHOT/20 incl. the 3+ ladder);
      the crossed-out price and the countdown read PROMO_REF / PROMO_END. Preview: orders are blocked (CB_DRAFT). -->
 <section class="ob" id="vyber">
-  <p class="ob__eb">Poleca Centrum Bolotova</p>
-  <h2 class="ob__h anim tx-rv">Zamów Marine Collagen Shots</h2>
   <div class="ob__card">
-    <img width="600" height="600" loading="lazy" decoding="async" src="../img/sc-shot-20-hyalu-cut-400.webp" alt="Marine Collagen Shots i Hyaluronic Acid + Vitamin C">
-    <p class="ob__big"><b data-i18n="no">20</b> shotów<small>po 25 ml</small></p>
-    <p class="ob__name">Marine Collagen Shots<small>Szwecja · poleca Centrum Bolotova</small></p>
-    <div class="ob__pr"><s data-p="ref" data-promo></s><b data-p="u:s20"></b><span class="ladr">Od <span data-p="lq:s20"></span> opakowań – <span data-p="lu:s20"></span></span></div>
-    <p class="ob__gift">🎁 + Hyaluronic Acid + Vitamin C (<span data-p="gv"></span>) w prezencie</p>
-    <div class="ob__tmr" data-promo hidden><b data-tmdate></b><div><span><b data-tm="d">0</b><small>Dni</small></span><span><b data-tm="h">00</b><small>Godziny</small></span><span><b data-tm="m">00</b><small>Minuty</small></span><span><b data-tm="s">00</b><small>Sekundy</small></span></div></div>
-    <button class="ob__add" type="button" data-cart="buy" data-prod="s20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 12.2H6.3z"/><path d="M8.8 8V6.6a3.2 3.2 0 016.4 0V8"/></svg>Do koszyka</button>
+    <p class="ob__eb">Poleca Centrum Bolotova</p>
+    <h2 class="ob__h anim tx-rv">Zamów Marine Collagen Shots</h2>
+    <div class="ob__grid">
+      <div class="ob__pic">
+        <img width="600" height="600" loading="lazy" decoding="async" src="../img/sc-shot-20-hyalu-cut-400.webp" alt="Marine Collagen Shots i Hyaluronic Acid + Vitamin C">
+        <p class="ob__chip"><b data-i18n="no">20</b> shotów <small>po 25 ml</small></p>
+      </div>
+      <div class="ob__panel">
+        <p class="ob__name">Marine Collagen Shots<small>Szwecja · poleca Centrum Bolotova</small></p>
+        <div class="ob__pr"><s data-p="ref" data-promo></s><b data-p="u:s20"></b></div>
+        <p class="ob__lad ladr">Od <span data-p="lq:s20"></span> opakowań – <span data-p="lu:s20"></span></p>
+        <button class="ob__add" type="button" data-cart="buy" data-prod="s20"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 8h13.6l-1.1 12.2H6.3z"/><path d="M8.8 8V6.6a3.2 3.2 0 016.4 0V8"/></svg>Do koszyka</button>
+        <p class="ob__gift">🎁 + Hyaluronic Acid + Vitamin C (<span data-p="gv"></span>) w prezencie</p>
+        <div class="ob__tmr" data-promo hidden><b data-tmdate></b><div><span><b data-tm="d">0</b><small>Dni</small></span><span><b data-tm="h">00</b><small>Godziny</small></span><span><b data-tm="m">00</b><small>Minuty</small></span><span><b data-tm="s">00</b><small>Sekundy</small></span></div></div>
+      </div>
+    </div>
   </div>
 </section>
 <section class="ord" id="objednavka">
