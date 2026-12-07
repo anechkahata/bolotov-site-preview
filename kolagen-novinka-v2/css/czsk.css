@@ -1,0 +1,81 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   czsk.css — Czech + Slovak overrides on top of style.css
+   ───────────────────────────────────────────────────────────────────────────
+   style.css carries the geometry transcribed from the Czech original, plus a
+   handful of shifts that were needed because the POLISH copy is longer. This
+   file undoes those shifts (the Czech and Slovak strings are the ones the
+   layout was measured against) and adds the two form controls Poland does not
+   have: a third carrier and a second payment method.
+
+   CZ and SK need exactly the same set, so they share this file — the strings
+   differ, the geometry does not. Loaded after style.css by index-cz.html and
+   index-sk.html. index-pl.html never sees it.
+
+   ⚠️ EVERYTHING HERE IS DESKTOP ARTBOARD GEOMETRY, so the whole file lives in
+   `@media (min-width: 960px)` — the exact complement of the `max-width: 959px`
+   block in style.css. Without that guard this file silently wins on phones: it
+   loads after style.css, and every selector here ties on specificity with the
+   mobile rules there, so `later wins` handed the phone the desktop numbers.
+   That was a real, shipped bug (found 2026-08-08, on the deployed site): the
+   `.ord__form { height: 664px }` at the bottom pinned the mobile form — a flex
+   column — to a height its content does not fit, so every child was shrunk.
+   The text inputs came out 21 px tall instead of 44 and the submit button
+   19 px instead of 52, which is below any thumb: the buyer could not press
+   «Objednat» at all. The Polish page was fine precisely because it never loads
+   this file, which is also why the mobile pass had not caught it.
+
+   So: never add an unscoped rule here. If something must differ on mobile too,
+   give it its own `@media (max-width: 959px)` block at the end of this file.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@media (min-width: 960px) {
+
+/* ─── Pruh FAQ ──────────────────────────────────────────────────────────────
+   style.css sets this line 55px because "PYTANIA I ODPOWIEDZI" wrapped inside
+   the 639 px box. "OTÁZKY A ODPOVĚDI" is shorter — back to the original 60px. */
+
+.faqbar__t2 { font-size: 60px; }
+
+/* ─── Složení a dávkování ───────────────────────────────────────────────────
+   243 is the Czech title box; style.css widens it to 280 because
+   "Collagen by Bołotow" is a character longer and wrapped. */
+
+.spec__title { width: 243px; }
+
+/* The Czech and Slovak Biotin facts get the original 22/25 back (style.css drops
+   them to 19/22 because the Polish wording is longer).
+   NB: the facts BOX runs to y 315, but its last visible line ends at 291 — the
+   rest is the trailing <br><br> the original markup carries. The composition
+   line therefore stays at the transcribed 297 and needs no shift; moving it to
+   325 (tried 2026-08-04) pushed its second line onto the bottom edge of the
+   green plate, which ends at 368. Measure the last GLYPH, not the box. */
+.spec__facts--bio { font-size: 22px; line-height: 25px; }
+
+/* ─── Objednávkový formulář ─────────────────────────────────────────────────
+   Two additions over the Polish form:
+   • a third carrier (CZ ships DPD / GLS / PPL; Poland only GLS / PPL);
+   • a second payment method (card + cash on delivery), which pushes the
+     consent line and the submit button down by one row.
+   The form artboard is 460 wide, so three 143 px cells at 0 / 158 / 316 fit. */
+
+.ord__radio--3 { top: 253px; left: 316px; width: 143px; }
+
+.ord__radio--pay2 { top: 526px; left: 0; width: 460px; }
+
+.ord__consent { top: 558px; }
+.ord__submit  { top: 614px; }
+/* the error line sits under the submit button, which is one row lower here than in Poland */
+.ord__form .form__err { top: 674px; }
+
+/* the artboard grows with them; the white card behind it is 941 tall, so there
+   is room (257 + 664 = 921 < 955, the section height) */
+.ord__form { height: 664px; }
+
+/* Cash on delivery paused (`data-nocod` on the form, style.css hides the radio): the payment
+   block is one row again, so the rows below it return to the Polish geometry in style.css. */
+.ord__form[data-nocod] { height: 650px; }
+.ord__form[data-nocod] .ord__consent { top: 540px; }
+.ord__form[data-nocod] .ord__submit  { top: 600px; }
+.ord__form[data-nocod] .form__err    { top: 660px; }
+
+} /* end @media (min-width: 960px) */

@@ -1,0 +1,12 @@
+{
+  "name": "Centrum Bolotova — Kolagen & Marine Collagen Shots",
+  "short_name": "Centrum Bolotova",
+  "icons": [
+    { "src": "/img/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "/img/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ],
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f6ece9",
+  "theme_color": "#1f8556"
+}
